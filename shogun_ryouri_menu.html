@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151513">
+<title>Shogun Ryouri — Japanese Cuisine</title>
+<link rel="icon" type="image/png" href="ImgShogun/favicon.png">
+<style>
+:root{--bg:#11110f;--panel:#1b1a17;--panel2:#22201b;--gold:#c8a96b;--gold2:#e1c88f;--cream:#f4eddf;--muted:#b7ad9c;--line:#423a2d;--red:#8e332d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"Avenir Next",Avenir,Georgia,serif}
+button{font:inherit;cursor:pointer}.shell{max-width:1160px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#11110fee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:.19em;font-size:13px}.brand-logo{width:40px;height:40px;object-fit:contain;display:block}.mon{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:21px}.brand small{display:block;font:9px/1.7 Arial,sans-serif;letter-spacing:.28em;color:var(--gold);margin-top:3px}.navlinks{display:flex;gap:10px}.navlinks button,.mobile-menu{border:0;background:transparent;color:var(--cream);padding:11px 14px;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.navlinks button:hover{color:var(--gold2)}.mobile-menu{display:none}
+.hero{padding:38px 0 32px}.hero-card{min-height:490px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;background:var(--panel);overflow:hidden}.hero-copy{padding:clamp(32px,6vw,76px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.03;font-weight:400;letter-spacing:.02em;margin:22px 0 16px}.hero p{max-width:390px;color:var(--muted);font:14px/1.9 Arial,sans-serif;margin:0 0 30px}.cta{background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:15px 23px;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:.2s}.cta:hover{background:var(--gold);color:#171510}.hero-art{position:relative;min-height:390px;background:linear-gradient(135deg,#28241c,#11110f);display:grid;place-items:center;overflow:hidden}.hero-art:before{content:"";position:absolute;width:74%;aspect-ratio:1;border:1px solid #bda16b88;border-radius:50%;box-shadow:0 0 0 18px #bda16b0c,0 0 0 42px #bda16b09}.hero-art:after{content:"";position:absolute;inset:18px;border:1px solid #bda16b33}.hero-art:before,.hero-art:after{display:none}.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plate{width:min(66%,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f0e8d9 0 54%,#c7b99e 55% 58%,#eee5d3 59% 66%,#85765e 67% 68%,#2a261f 69%);box-shadow:0 25px 55px #0009;z-index:1;transform:rotate(-8deg)}.hero-stamp{position:absolute;right:30px;top:30px;color:var(--gold2);font:10px Arial,sans-serif;letter-spacing:.25em;text-align:center;line-height:1.8;z-index:2}.vertical{position:absolute;left:24px;bottom:24px;writing-mode:vertical-rl;color:#c8a96b99;font-size:12px;letter-spacing:.3em}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 22px}.section-head h2{font-size:32px;font-weight:400;letter-spacing:.05em;margin:0}.section-head p{color:var(--muted);font:12px Arial,sans-serif;margin:8px 0 0}.section-kicker{font:9px Arial,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:9px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:58px}.category{border:1px solid var(--line);background:linear-gradient(145deg,#201e19,#171613);padding:22px;text-align:left;min-height:140px;color:var(--cream);transition:.25s;position:relative}.category:hover{border-color:var(--gold);transform:translateY(-3px);background:#252118}.category strong{font-size:18px;font-weight:400;letter-spacing:.04em;display:block}.category-japanese{display:block;color:var(--gold);font-size:14px;letter-spacing:.12em;margin-top:8px}.category small{color:var(--muted);display:block;margin-top:10px;font:11px/1.65 Arial,sans-serif;max-width:95%}.category strong{font-size:17px;font-weight:400;letter-spacing:.04em;display:block}.category small{color:var(--muted);display:block;margin-top:7px;font:11px Arial,sans-serif}.category:after{content:"↗";position:absolute;right:20px;top:20px;color:var(--gold);font-size:15px}.group-label{grid-column:1/-1;color:var(--gold);font:9px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:17px 2px 2px;border-bottom:1px solid var(--line)}
+.menu-view{padding:28px 0 75px}.back{border:0;background:transparent;color:var(--gold2);font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 0}.menu-title{display:flex;align-items:center;gap:18px;margin:20px 0 27px;border-bottom:1px solid var(--line);padding-bottom:22px}.menu-title .japanese-title{margin-top:8px;color:var(--gold);font-size:18px;letter-spacing:.14em}.menu-title h2{margin:0;font-size:36px;font-weight:400;letter-spacing:.04em}.menu-title p{max-width:650px;margin:10px 0 0;color:var(--muted);font:12px/1.7 Arial,sans-serif}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dish{background:var(--panel);border:1px solid var(--line)}.dish-photo{aspect-ratio:4/3;background:linear-gradient(135deg,#383024,#1c1a16);display:grid;place-items:center;position:relative;overflow:hidden}.dish-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease;will-change:transform}.dish-photo:hover img{transform:scale(1.075);filter:brightness(1.06)}.dish-photo{cursor:zoom-in}.dish-photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center;color:var(--gold2);background:linear-gradient(145deg,#383024,#1c1a16);font:10px/1.5 Arial,sans-serif;letter-spacing:.13em;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease;will-change:transform}.dish-photo:hover .dish-photo-placeholder{transform:scale(1.055);filter:brightness(1.12)}.dish-photo-placeholder .placeholder-mark{font:28px Georgia,serif;color:#c8a96b88}.dish-photo-placeholder small{color:var(--muted);font-size:9px;letter-spacing:.04em}.dish-info{padding:17px}.dish-info h3{margin:0 0 8px;font-size:18px;font-weight:400}.dish-info p{margin:0;color:var(--muted);font:12px/1.7 Arial,sans-serif;min-height:40px}.dish-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:12px Arial,sans-serif}.price{color:var(--gold2);letter-spacing:.05em}.simple-list{display:flex;flex-direction:column;border-top:1px solid var(--line);max-width:820px}.simple-item{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line);font:14px Arial,sans-serif}.simple-item-name{color:var(--cream)}.simple-item-price{color:var(--gold2);white-space:nowrap;font-size:13px;letter-spacing:.04em}.empty{border:1px dashed #66583e;padding:40px;text-align:center;color:var(--muted);background:var(--panel);font:12px/1.8 Arial,sans-serif}.empty strong{display:block;color:var(--gold2);font:20px Georgia,serif;margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--cream);padding:35px 0;text-align:center}footer strong{font-size:12px;letter-spacing:.22em;font-weight:400}footer p{margin:9px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.06em}.hidden{display:none!important}
+@media(max-width:760px){.shell{padding:0 16px}.nav{height:66px}.navlinks{display:none}.mobile-menu{display:block}.hero{padding:20px 0}.hero-card{grid-template-columns:1fr}.hero-copy{padding:38px 27px 32px}.hero-art{min-height:250px}.plate{width:190px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category{padding:17px;min-height:132px}.menu-grid{grid-template-columns:repeat(2,1fr);gap:11px}.dish-info{padding:13px}.dish-info h3{font-size:16px}.dish-info p{font-size:11px}.section-head h2{font-size:27px}}
+@media(max-width:390px){.menu-grid{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){.dish-photo img,.dish-photo-placeholder{transition:none}.dish-photo:hover img,.dish-photo:hover .dish-photo-placeholder{transform:none}}.icon{width:4px;height:10px}
+
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+  <div class="brand">
+    <img src="ImgShogun/logo.png" alt="Shogun Ryouri Logo" class="brand-logo">
+  <div>SHOGUN RYOURI<small>JAPANESE CUISINE</small></div></div>
+  <nav class="navlinks"><button onclick="showHome()">Home</button><button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">The Menu</button></nav>
+  <button class="mobile-menu" onclick="showHome()">⌂ &nbsp; HOME</button>
+</div></header>
+<main class="shell">
+<section id="homeView">
+ <div class="hero"><div class="hero-card">
+  <div class="hero-copy"><span class="eyebrow">The art of Japanese dining</span><h1>Tradition.<br>Craft.<br>Flavour.</h1><p>Discover our unique menu — thoughtfully prepared Japanese dishes, signature creations and delicate desserts.</p><button class="cta" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Discover the menu &nbsp; →</button></div>
+  <div class="hero-art"><img src="ImgShogun/home.jpg" alt="A selection of Shogun Ryouri dishes" class="hero-image"></div>
+ </div></div>
+ <div id="categories"><div class="section-head"><div><div class="section-kicker">Explore our vast selection</div><h2>The Menu</h2><p>Choose a collection to discover its dishes.</p></div></div><div class="category-grid" id="categoryGrid"></div></div>
+</section>
+<section id="menuView" class="menu-view hidden">
+ <button class="back" onclick="showHome()">← &nbsp; All categories</button>
+ <div class="menu-title"><div><h2 id="menuName"></h2><div class="japanese-title" id="menuJapanese"></div><p id="menuDescription"></p></div></div>
+ <div id="dishGrid" class="menu-grid"></div>
+</section>
+</main>
+<footer><div class="shell"><strong>SHOGUN RYOURI &nbsp; · &nbsp; 将軍料理</strong><p>Thank you for dining with us. またお越しください。</p><p>All prices are in Indonesian Rupiah (IDR).</p>
+<p>Property of Shogun Ryouri. Please do not distribute elsewhere.</p>
+</div></footer>
+<script>
+const categories=[
+{id:'zensai',name:'Zensai',japanese:'前菜',description:'Appetizers — small dishes served at the beginning of a Japanese meal.',group:'Shogun Starters'},
+{id:'nigiri',name:'Nigiri & Sashimi',japanese:'握り・刺身',description:'Hand-pressed sushi paired with carefully sliced fresh fish.',group:'Shogun Starters'},
+{id:'donburi',name:'Donburi',japanese:'丼物',description:'Japanese rice bowls served with savoury toppings.',group:'Shogun Classics'},
+{id:'toriniku',name:'Toriniku',japanese:'鶏肉料理',description:'Japanese-style chicken dishes, prepared with flavourful seasonings.',group:'Shogun Classics'},
+{id:'noodles',name:'Noodles',japanese:'麺類',description:'Japanese noodle dishes served in comforting broths or savoury sauces.',group:'Shogun Classics'},
+{id:'ishiyaki',name:'Suteki Ishi-Yaki',japanese:'ステーキ石焼',description:'Signature steak dishes served on a sizzling hot stone.',group:'Shogun Signatures'},
+{id:'rolls',name:'Sushi Roll',japanese:'巻き寿司',description:'Rolled sushi combining seasoned rice, nori and selected fillings.',group:'Shogun Signatures'},
+{id:'sukiyaki',name:'Sukiyaki',japanese:'すき焼き',description:'A classic Japanese hot pot with thinly sliced ingredients simmered in a sweet-savoury broth.',group:'Shogun Signatures'},
+{id:'drinks',name:'Drinks',japanese:'お飲み物',description:'A selection of hot and chilled refreshments to accompany your meal.',group:'Shogun Refreshments'},
+{id:'clements',name:"Clement's Ice Cream",japanese:'アイスクリーム',description:'A selection of ice cream from Clement’s, presented in classic and premium flavour groups.',group:'Shogun Desserts'},
+{id:'mochi',name:'Mochi Ice Cream',japanese:'もちアイス',description:'A separate collection of soft, bite-sized mochi ice cream flavours.',group:'Shogun Desserts'}
+];
+// Add real dishes, descriptions, IDR prices and photo URLs to the matching category.
+// Example: zensai: [{name:'Edamame',description:'Lightly salted young soybeans',price:35000,image:'https://...'}]
+const menuItems={
+  zensai: [
+    {name:'Salmon Carpaccio',description:'Thinly sliced salmon finished with a delicate citrus dressing and fresh herbs.',price:95000,image:'ImgShogun/salmoncarpaccio.JPG'},
+    {name:'Yum Tuna Carpaccio',description:'Delicate slices of tuna with a bright, savoury dressing and light aromatic garnish.',price:95000,image:'ImgShogun/tunacarpaccio.png'},
+    {name:'Salmon Sampler',description:'A selection of salmon cuts prepared to highlight their natural flavour and texture.',price:110000,image:'ImgShogun/salmonsampler.JPG'},
+    {name:'Tuna Sampler',description:'A selection of tuna cuts, served simply to showcase their clean, delicate taste.',price:95000,image:'ImgShogun/tunasampler.JPG'},
+    {name:'Aburi Salmon Kani',description:'Lightly seared salmon paired with sweet crab and a touch of Japanese-style seasoning.',price:90000,image:'ImgShogun/aburisalmonkani.png'},
+    {name:'Beef Kushiyaki',description:'Grilled beef skewers brushed with a savoury-sweet glaze.',price:125000,image:'ImgShogun/beefkushiyaki.JPG'},
+    {name:'Edamame',description:'yummers',price:30000,image:'ImgShogun/edamame.JPG'},
+    {name:'Chawanmushi',description:'Silky Japanese steamed egg custard with a delicate savoury broth.',price:30000,image:'ImgShogun/chawanmushi.JPG'},
+    {name:'Miso Soup',description:'A comforting miso broth with tofu, seaweed and delicate spring onion.',price:20000,image:'ImgShogun/miso.JPG'},
+    {name:'Chuka Idako',description:'Seasoned baby octopus with a gently sweet and savoury Japanese marinade.',price:55000,image:'ImgShogun/chukaidako.JPG'},
+    {name:'Chuka Wakame',description:'Tender seaweed tossed in a light, tangy sesame dressing.',price:35000,image:'ImgShogun/chukawakame.JPG'},
+    {name:'Salmon Avocado Salad',description:'Fresh salmon and creamy avocado served with crisp greens and a refreshing dressing.',price:95000,image:'ImgShogun/salmonavocadosalad.JPG'},
+    {name:'Chuka Wakame Salad',description:'A refreshing seaweed salad with crisp vegetables and a delicate sesame finish.',price:65000,image:'ImgShogun/wakamesalad.JPG'},
+    {name:'Kani Corn Salad',description:'Sweet corn and crab sticks combined in a creamy Japanese-style salad.',price:65000,image:'ImgShogun/cornsalad.JPG'},
+    {name:'Gyu Enoki Roll',description:'Tender beef wrapped around enoki mushrooms, grilled for a rich, savoury bite.',price:85000,image:'ImgShogun/gyuenokiroll.JPG'}
+  ],
+  nigiri: [
+    {name:'Salmon Sashimi',description:'Fresh salmon meat',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmon.JPG'},
+    {name:'Salmon Nigiri',description:'Fresh salmon draped over a hand-pressed portion of seasoned sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmonnigiri.JPG'},
+    {name:'Salmon Belly',description:'A rich, tender cut of salmon belly.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbelly.JPG'},
+    {name:'Salmon Belly Nigiri',description:'A rich, tender cut of salmon belly served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbellynigiri.JPG'},
+    {name:'Akami Sashimi',description:'Lean red tuna',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akami.JPG'},
+    {name:'Akami Nigiri',description:'Lean red tuna served simply over hand-pressed sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akaminigiri.JPG'},
+    {name:'Otoro Sashimi',description:'A prized, richly marbled tuna belly cut ',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoro.JPG'},
+    {name:'Otoro Nigiri',description:'A prized, richly marbled tuna belly cut served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoronigiri.JPG'},
+    {name:'Unagi',description:'Grilled eel glazed with a sweet-savoury sauce',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/unagi.JPG'},
+    {name:'Unagi Nigiri',description:'Grilled eel glazed with a sweet-savoury sauce and paired with sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/unaginigiri.JPG'},
+    {name:'Tamago',description:'Japanese sweet omelette',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamago.JPG'},
+    {name:'Tamago Sushi',description:'Japanese sweet omelette served over a small bed of seasoned sushi rice.',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamagonigiri.JPG'},
+  ],
+  donburi: [
+    {name:'Truffle Roast Beef',description:'Savoury roast beef over steamed rice with a fragrant truffle accent.',price:145000,image:'ImgShogun/truffleroastbeef.JPG'},
+    {name:'Crunchy Negitoro',description:'A satisfying rice bowl combining minced tuna, spring onion and a crisp texture.',price:145000,image:'ImgShogun/unavailable.png'},
+    {name:'Tuna Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/tunachirashi.JPG'},
+    {name:'Salmon Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/salmonchirashi.JPG'},
+    {name:'Beef Teriyaki',description:'Tender beef glazed in a classic sweet-savoury teriyaki sauce over rice.',price:110000,image:'ImgShogun/beefteriyaki.JPG'},
+    {name:'Salmon Teriyaki',description:'Salmon finished with a glossy teriyaki glaze and served over steamed rice.',price:135000,image:'ImgShogun/salmonteriyaki.JPG'},
+    {name:'Niku Kamo',description:'A hearty Japanese rice bowl with savoury meat and a gently seasoned sauce.',price:90000,image:'ImgShogun/nikukamo.JPG'},
+    {name:'Gyutandon',description:'Grilled beef tongue served over rice with a savoury Japanese-style seasoning.',price:85000,image:'ImgShogun/gyutandon.JPG'},
+    {name:'Garlic Fried Rice',description:'Fragrant fried rice tossed with garlic for a simple, savoury side.',price:45000,image:'ImgShogun/garlicfriedrice.JPG'},
+    {name:'Unagi-Tamago Don',description:'top 10',price:100000,image:'ImgShogun/unagitamagodon.JPG'}
+  ],
+  toriniku: [
+    {name:'Chicken Karaage',description:'Japanese-style fried chicken with a crisp coating and juicy centre.',price:65000,image:'ImgShogun/chickenkaraage.JPG'},
+    {name:'Chicken Nanban',description:'Crispy chicken coated in a tangy-sweet sauce and finished with creamy dressing.',price:75000,image:'ImgShogun/nanban.JPG'},
+    {name:'Honey Soy Chicken',description:'Tender chicken coated in a balanced honey and soy glaze.',price:85000,image:'ImgShogun/honeysoy.JPG'},
+    {name:'Honetsuki Dori',description:'Roasted chicken leg seasoned Japanese-style for a savoury, satisfying finish.',price:75000,image:'ImgShogun/honetsukidori.png'}
+  ],
+  noodles: [
+    {name:'Chicken Ramen',description:'Japanese noodles in a comforting chicken broth with classic ramen toppings.',price:95000,image:'ImgShogun/chickenramen.JPG'},
+    {name:'Creamy Truffle Udon',description:'Thick, chewy udon noodles coated in a creamy sauce with aromatic truffle.',price:110000,image:'ImgShogun/truffleudon.JPG'},
+    {name:'Smoked Duck Ramen',description:'Ramen noodles served with smoky duck and a deeply savoury broth.',price:110000,image:'ImgShogun/smokedduckramen.JPG'},
+    {name:'Tsurami Beef Ramen',description:'A warming bowl of ramen with tender beef and a rich savoury broth.',price:125000,image:'ImgShogun/beeframen.png'},
+    {name:'Yaki Soba',description:'Japanese stir-fried noodles tossed with vegetables and a savoury sauce.',price:90000,image:'ImgShogun/yakisoba.JPG'}
+  ],
+  ishiyaki: [
+    {name:'Shogun Karubi',description:'Grilled beef short rib served sizzling for a rich, smoky flavour.',price:295000,image:'ImgShogun/shogunkarubi.JPG'},
+    {name:'Curry Butter Entrecote & Frites',description:'Grilled entrecôte finished with curry butter and served with golden fries.',price:325000,image:'ImgShogun/currysteak.png'},
+    {name:'Black Angus Misujii',description:'A prized Black Angus cut, prepared simply to let its rich beef flavour shine.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/misuji.png'},
+    {name:'Black Angus Zabuton',description:'A tender, well-marbled Black Angus cut grilled to bring out its natural richness.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/zabuton.png'},
+    {name:'Thick Negi Gyutan',description:'Thick-cut beef tongue grilled and complemented by fragrant spring onion.',price:150000,image:'ImgShogun/negigyutan.png'}
+  ],
+  rolls: [
+    {name:'Salmon Mentai',description:'Salmon sushi roll finished with a creamy, lightly torched mentai topping.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/unavailable.png'},
+    {name:'Aburi Salmon Unagi',description:'A flavourful roll combining lightly seared salmon and glazed eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/aburisalmonunagi.png'},
+    {name:'Shogun Thick Belly',description:'A signature-style roll featuring rich salmon belly and seasoned sushi rice.',priceDisplay:'Rp 125.000 / 4 pcs  ·  Rp 245.000 / 8 pcs',image:'ImgShogun/shogunthickbelly.JPG'},
+    {name:'Dragon Rolls',description:'A generously topped sushi roll with a satisfying mix of textures and flavours.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/dragonroll.JPG'},
+    {name:'Volcano Rolls',description:'A bold sushi roll finished with a creamy, savoury topping.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/volcanoroll.JPG'},
+    {name:'Salmon Truffle',description:'Salmon sushi roll finished with an aromatic truffle accent.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/unavailable.png'},
+    {name:'Crunchy Unagi',description:'A crisp-textured sushi roll paired with sweet-savoury grilled eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/crunchyunagi.JPG'},
+    {name:'Tuna Truffle',description:'Tuna sushi roll complemented by a fragrant truffle finish.',priceDisplay:'Rp 80.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/tunatruffle.JPG'}
+  ],
+  sukiyaki: [
+    {name:'AUS Wagyu',description:'Australian Wagyu prepared sukiyaki-style with a classic sweet-savoury broth.',price:275000,image:'ImgShogun/unavailable.png'}
+  ],
+  drinks: [
+    {name:'Cold Ocha (Free Refill)',priceDisplay:'Rp 20.000'},
+    {name:'Hot Ocha (Free Refill)',priceDisplay:'Rp 20.000'},
+    {name:'Iced Lychee Tea',priceDisplay:'Price to be added'},
+    {name:'Yuzu Tea',priceDisplay:'Price to be added'},
+    {name:'Mineral Water',priceDisplay:'Price to be added'}
+  ],
+  clements: [
+    {name:'Classic Ice Cream Flavours',priceDisplay:'Rp 35.000'},
+    {name:'Premium Ice Cream Flavours',priceDisplay:'Rp 45.000'}
+  ],
+  mochi: [
+    {name:'Mochi Ice Cream',priceDisplay:'Rp 45.000'}
+  ]
+};
+const money=n=>'Rp '+Number(n).toLocaleString('id-ID');
+function renderCategories(){
+ const grid=document.getElementById('categoryGrid');grid.innerHTML='';let lastGroup='';
+ categories.forEach(c=>{
+  if(c.group&&c.group!==lastGroup){lastGroup=c.group;const label=document.createElement('div');label.className='group-label';label.textContent=c.group;grid.appendChild(label)}
+  if(!c.group)lastGroup='';
+  const b=document.createElement('button');b.className='category';b.innerHTML=`<strong>${c.name}</strong><span class="category-japanese">${c.japanese}</span><small>${c.description}</small>`;b.onclick=()=>showCategory(c.id);grid.appendChild(b);
+ });
+}
+function showHome(){document.getElementById('homeView').classList.remove('hidden');document.getElementById('menuView').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function showCategory(id){
+ const c=categories.find(x=>x.id===id);if(!c)return;
+ document.getElementById('homeView').classList.add('hidden');document.getElementById('menuView').classList.remove('hidden');
+ document.getElementById('menuName').textContent=c.name;document.getElementById('menuJapanese').textContent=c.japanese;document.getElementById('menuDescription').textContent=c.description;
+ const grid=document.getElementById('dishGrid');grid.innerHTML='';const items=menuItems[id]||[];
+ if(!items.length)grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><strong>${c.name}</strong>Menu items, photographs, descriptions and prices will appear here once the restaurant menu is added.</div>`;
+ if(['drinks','clements','mochi'].includes(id)){
+  grid.className='simple-list';
+  items.forEach(item=>{
+   const row=document.createElement('div');row.className='simple-item';
+   const name=document.createElement('span');name.className='simple-item-name';name.textContent=item.name;
+   const price=document.createElement('span');price.className='simple-item-price';price.textContent=item.priceDisplay||(item.price!=null?money(item.price):'');
+   row.append(name,price);grid.appendChild(row);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});return;
+ }
+ grid.className='menu-grid';
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='dish';const photo=document.createElement('div');photo.className='dish-photo';photo.textContent='';
+  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.name;img.loading='lazy';photo.textContent='';photo.appendChild(img)}
+  else {const placeholder=document.createElement('div');placeholder.className='dish-photo-placeholder';const mark=document.createElement('span');mark.className='placeholder-mark';mark.textContent='＋';const label=document.createElement('span');label.textContent='ADD DISH PHOTO';const filename=document.createElement('small');filename.textContent=item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';placeholder.append(mark,label,filename);photo.appendChild(placeholder)}
+  const info=document.createElement('div');info.className='dish-info';const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('p');p.textContent=item.description||'';const bottom=document.createElement('div');bottom.className='dish-bottom';const price=document.createElement('span');price.className='price';price.textContent=item.priceDisplay||(item.price!=null?money(item.price):'');if(price.textContent)bottom.appendChild(price);if(bottom.childNodes.length)info.append(h,p,bottom);else info.append(h,p);card.append(photo,info);grid.appendChild(card)
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+renderCategories();
+</script>
+</body></html>
