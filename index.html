@@ -362,22 +362,6 @@ header {
    Avoids Unicode / emoji rendering on mobile.
 */
 
-.category:after {
-    content: "";
-    position: absolute;
-    right: 21px;
-    top: 21px;
-    width: 7px;
-    height: 7px;
-    border-top: 1.5px solid var(--gold);
-    border-right: 1.5px solid var(--gold);
-    transform: rotate(45deg);
-    transition: transform .25s ease;
-}
-
-.category:hover:after {
-    transform: rotate(45deg) translate(2px, -2px);
-}
 
 /* Category group labels */
 
@@ -747,6 +731,32 @@ footer p {
     .dish-photo:hover .dish-photo-placeholder {
         transform: none;
     }
+}
+
+/* FORCE FIX: CATEGORY ARROW */
+
+.category {
+    position: relative !important;
+    padding-right: 40px !important;
+}
+
+.category::after {
+    content: none !important;
+}
+
+.category::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 21px !important;
+    right: 20px !important;
+    width: 8px !important;
+    height: 8px !important;
+    border: none !important;
+    border-top: 2px solid #c8a96b !important;
+    border-right: 2px solid #c8a96b !important;
+    transform: rotate(45deg) !important;
+    display: block !important;
+    font-family: Arial, sans-serif !important;
 }
 </style>
 <!-- Lazy Load Script -->
