@@ -758,6 +758,19 @@ footer p {
     display: block !important;
     font-family: Arial, sans-serif !important;
 }
+
+/* SUKIYAKI IMAGE SIZE FIX */
+.dish-photo.sukiyaki-photo {
+    aspect-ratio: 3 / 4;
+    height: auto;
+}
+
+.dish-photo.sukiyaki-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
 </style>
 <!-- Lazy Load Script -->
     <script src="https://cdn.jsdelivr.net/gh/gyanprabhat7/LazyLoad.JS/lazyImage.js"></script>
@@ -929,7 +942,9 @@ function showCategory(id){
  }
  grid.className='menu-grid';
  items.forEach(item=>{
-  const card=document.createElement('article');card.className='dish';const photo=document.createElement('div');photo.className='dish-photo';photo.textContent='';
+  const card=document.createElement('article');card.className='dish';const photo=document.createElement('div');photo.className = id === 'sukiyaki'
+    ? 'dish-photo sukiyaki-photo'
+    : 'dish-photo';photo.textContent='';
   if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.name;img.loading='lazy';photo.textContent='';photo.appendChild(img)}
   else {const placeholder=document.createElement('div');placeholder.className='dish-photo-placeholder';const mark=document.createElement('span');mark.className='placeholder-mark';mark.textContent='＋';const label=document.createElement('span');label.textContent='ADD DISH PHOTO';const filename=document.createElement('small');filename.textContent=item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';placeholder.append(mark,label,filename);photo.appendChild(placeholder)}
   const info=document.createElement('div');info.className='dish-info';const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('p');p.textContent=item.description||'';const bottom=document.createElement('div');bottom.className='dish-bottom';const price=document.createElement('span');price.className='price';price.textContent=item.priceDisplay||(item.price!=null?money(item.price):'');if(price.textContent)bottom.appendChild(price);if(bottom.childNodes.length)info.append(h,p,bottom);else info.append(h,p);card.append(photo,info);grid.appendChild(card)
