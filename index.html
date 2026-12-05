@@ -761,7 +761,12 @@ footer p {
 </style>
 <!-- Lazy Load Script -->
     <script src="https://cdn.jsdelivr.net/gh/gyanprabhat7/LazyLoad.JS/lazyImage.js"></script>
-
+    <script>
+        window.addEventListener("beforeunload", function (e) {
+            e.preventDefault();
+            e.returnValue = "";
+        });
+    </script>
 </head>
 <body>
 <header><div class="shell nav">
