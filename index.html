@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151513">
 <title>Shogun Ryouri — Japanese Cuisine</title>
-<link rel="icon" type="image/png" href="ImgShogun/favicon.png">
+<link rel="icon" type="image/png" href="ImgShogun/favicon.webp">
 <style>
 :root{--bg:#11110f;--panel:#1b1a17;--panel2:#22201b;--gold:#c8a96b;--gold2:#e1c88f;--cream:#f4eddf;--muted:#b7ad9c;--line:#423a2d;--red:#8e332d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"Avenir Next",Avenir,Georgia,serif}
@@ -25,7 +25,7 @@ footer{border-top:1px solid var(--line);color:var(--cream);padding:35px 0;text-a
 <body>
 <header><div class="shell nav">
   <div class="brand">
-    <img src="ImgShogun/logo.png" alt="Shogun Ryouri Logo" class="brand-logo">
+    <img src="ImgShogun/logo.webp" alt="Shogun Ryouri Logo" class="brand-logo">
   <div>SHOGUN RYOURI<small>JAPANESE CUISINE</small></div></div>
   <nav class="navlinks"><button onclick="showHome()">Home</button><button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">The Menu</button></nav>
   <button class="mobile-menu" onclick="showHome()">⌂ &nbsp; HOME</button>
@@ -65,80 +65,80 @@ const categories=[
 // Example: zensai: [{name:'Edamame',description:'Lightly salted young soybeans',price:35000,image:'https://...'}]
 const menuItems={
   zensai: [
-    {name:'Salmon Carpaccio',description:'Thinly sliced salmon finished with a delicate citrus dressing and fresh herbs.',price:95000,image:'ImgShogun/salmoncarpaccio.JPG'},
-    {name:'Yum Tuna Carpaccio',description:'Delicate slices of tuna with a bright, savoury dressing and light aromatic garnish.',price:95000,image:'ImgShogun/tunacarpaccio.png'},
-    {name:'Salmon Sampler',description:'A selection of salmon cuts prepared to highlight their natural flavour and texture.',price:110000,image:'ImgShogun/salmonsampler.JPG'},
-    {name:'Tuna Sampler',description:'A selection of tuna cuts, served simply to showcase their clean, delicate taste.',price:95000,image:'ImgShogun/tunasampler.JPG'},
-    {name:'Aburi Salmon Kani',description:'Lightly seared salmon paired with sweet crab and a touch of Japanese-style seasoning.',price:90000,image:'ImgShogun/aburisalmonkani.png'},
-    {name:'Beef Kushiyaki',description:'Grilled beef skewers brushed with a savoury-sweet glaze.',price:125000,image:'ImgShogun/beefkushiyaki.JPG'},
-    {name:'Edamame',description:'yummers',price:30000,image:'ImgShogun/edamame.JPG'},
-    {name:'Chawanmushi',description:'Silky Japanese steamed egg custard with a delicate savoury broth.',price:30000,image:'ImgShogun/chawanmushi.JPG'},
-    {name:'Miso Soup',description:'A comforting miso broth with tofu, seaweed and delicate spring onion.',price:20000,image:'ImgShogun/miso.JPG'},
-    {name:'Chuka Idako',description:'Seasoned baby octopus with a gently sweet and savoury Japanese marinade.',price:55000,image:'ImgShogun/chukaidako.JPG'},
-    {name:'Chuka Wakame',description:'Tender seaweed tossed in a light, tangy sesame dressing.',price:35000,image:'ImgShogun/chukawakame.JPG'},
-    {name:'Salmon Avocado Salad',description:'Fresh salmon and creamy avocado served with crisp greens and a refreshing dressing.',price:95000,image:'ImgShogun/salmonavocadosalad.JPG'},
-    {name:'Chuka Wakame Salad',description:'A refreshing seaweed salad with crisp vegetables and a delicate sesame finish.',price:65000,image:'ImgShogun/wakamesalad.JPG'},
-    {name:'Kani Corn Salad',description:'Sweet corn and crab sticks combined in a creamy Japanese-style salad.',price:65000,image:'ImgShogun/cornsalad.JPG'},
-    {name:'Gyu Enoki Roll',description:'Tender beef wrapped around enoki mushrooms, grilled for a rich, savoury bite.',price:85000,image:'ImgShogun/gyuenokiroll.JPG'}
+    {name:'Salmon Carpaccio',description:'Thinly sliced salmon finished with a delicate citrus dressing and fresh herbs.',price:95000,image:'ImgShogun/salmoncarpaccio.webp'},
+    {name:'Yum Tuna Carpaccio',description:'Delicate slices of tuna with a bright, savoury dressing and light aromatic garnish.',price:95000,image:'ImgShogun/tunacarpaccio.webp'},
+    {name:'Salmon Sampler',description:'A selection of salmon cuts prepared to highlight their natural flavour and texture.',price:110000,image:'ImgShogun/salmonsampler.webp'},
+    {name:'Tuna Sampler',description:'A selection of tuna cuts, served simply to showcase their clean, delicate taste.',price:95000,image:'ImgShogun/tunasampler.webp'},
+    {name:'Aburi Salmon Kani',description:'Lightly seared salmon paired with sweet crab and a touch of Japanese-style seasoning.',price:90000,image:'ImgShogun/aburisalmonkani.webp'},
+    {name:'Beef Kushiyaki',description:'Grilled beef skewers brushed with a savoury-sweet glaze.',price:125000,image:'ImgShogun/beefkushiyaki.webp'},
+    {name:'Edamame',description:'yummers',price:30000,image:'ImgShogun/edamame.webp'},
+    {name:'Chawanmushi',description:'Silky Japanese steamed egg custard with a delicate savoury broth.',price:30000,image:'ImgShogun/chawanmushi.webp'},
+    {name:'Miso Soup',description:'A comforting miso broth with tofu, seaweed and delicate spring onion.',price:20000,image:'ImgShogun/miso.webp'},
+    {name:'Chuka Idako',description:'Seasoned baby octopus with a gently sweet and savoury Japanese marinade.',price:55000,image:'ImgShogun/chukaidako.webp'},
+    {name:'Chuka Wakame',description:'Tender seaweed tossed in a light, tangy sesame dressing.',price:35000,image:'ImgShogun/chukawakame.webp'},
+    {name:'Salmon Avocado Salad',description:'Fresh salmon and creamy avocado served with crisp greens and a refreshing dressing.',price:95000,image:'ImgShogun/salmonavocadosalad.webp'},
+    {name:'Chuka Wakame Salad',description:'A refreshing seaweed salad with crisp vegetables and a delicate sesame finish.',price:65000,image:'ImgShogun/wakamesalad.webp'},
+    {name:'Kani Corn Salad',description:'Sweet corn and crab sticks combined in a creamy Japanese-style salad.',price:65000,image:'ImgShogun/cornsalad.webp'},
+    {name:'Gyu Enoki Roll',description:'Tender beef wrapped around enoki mushrooms, grilled for a rich, savoury bite.',price:85000,image:'ImgShogun/gyuenokiroll.webp'}
   ],
   nigiri: [
-    {name:'Salmon Sashimi',description:'Fresh salmon meat',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmon.JPG'},
-    {name:'Salmon Nigiri',description:'Fresh salmon draped over a hand-pressed portion of seasoned sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmonnigiri.JPG'},
-    {name:'Salmon Belly',description:'A rich, tender cut of salmon belly.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbelly.JPG'},
-    {name:'Salmon Belly Nigiri',description:'A rich, tender cut of salmon belly served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbellynigiri.JPG'},
-    {name:'Akami Sashimi',description:'Lean red tuna',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akami.JPG'},
-    {name:'Akami Nigiri',description:'Lean red tuna served simply over hand-pressed sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akaminigiri.JPG'},
-    {name:'Otoro Sashimi',description:'A prized, richly marbled tuna belly cut ',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoro.JPG'},
-    {name:'Otoro Nigiri',description:'A prized, richly marbled tuna belly cut served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoronigiri.JPG'},
+    {name:'Salmon Sashimi',description:'Fresh salmon meat',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmon.webp'},
+    {name:'Salmon Nigiri',description:'Fresh salmon draped over a hand-pressed portion of seasoned sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/salmonnigiri.webp'},
+    {name:'Salmon Belly',description:'A rich, tender cut of salmon belly.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbelly.webp'},
+    {name:'Salmon Belly Nigiri',description:'A rich, tender cut of salmon belly served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/salmonbellynigiri.webp'},
+    {name:'Akami Sashimi',description:'Lean red tuna',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akami.webp'},
+    {name:'Akami Nigiri',description:'Lean red tuna served simply over hand-pressed sushi rice.',priceDisplay:'Rp 20.000 / pcs',image:'ImgShogun/akaminigiri.webp'},
+    {name:'Otoro Sashimi',description:'A prized, richly marbled tuna belly cut ',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoro.webp'},
+    {name:'Otoro Nigiri',description:'A prized, richly marbled tuna belly cut served over seasoned sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/otoronigiri.webp'},
     {name:'Unagi',description:'Grilled eel glazed with a sweet-savoury sauce',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/unagi.JPG'},
-    {name:'Unagi Nigiri',description:'Grilled eel glazed with a sweet-savoury sauce and paired with sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/unaginigiri.JPG'},
-    {name:'Tamago',description:'Japanese sweet omelette',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamago.JPG'},
-    {name:'Tamago Sushi',description:'Japanese sweet omelette served over a small bed of seasoned sushi rice.',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamagonigiri.JPG'},
+    {name:'Unagi Nigiri',description:'Grilled eel glazed with a sweet-savoury sauce and paired with sushi rice.',priceDisplay:'Rp 35.000 / pcs',image:'ImgShogun/unaginigiri.webp'},
+    {name:'Tamago',description:'Japanese sweet omelette',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamago.webp'},
+    {name:'Tamago Sushi',description:'Japanese sweet omelette served over a small bed of seasoned sushi rice.',priceDisplay:'Rp 15.000 / pcs',image:'ImgShogun/tamagonigiri.webp'},
   ],
   donburi: [
-    {name:'Truffle Roast Beef',description:'Savoury roast beef over steamed rice with a fragrant truffle accent.',price:145000,image:'ImgShogun/truffleroastbeef.JPG'},
-    {name:'Crunchy Negitoro',description:'A satisfying rice bowl combining minced tuna, spring onion and a crisp texture.',price:145000,image:'ImgShogun/unavailable.png'},
-    {name:'Tuna Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/tunachirashi.JPG'},
-    {name:'Salmon Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/salmonchirashi.JPG'},
-    {name:'Beef Teriyaki',description:'Tender beef glazed in a classic sweet-savoury teriyaki sauce over rice.',price:110000,image:'ImgShogun/beefteriyaki.JPG'},
-    {name:'Salmon Teriyaki',description:'Salmon finished with a glossy teriyaki glaze and served over steamed rice.',price:135000,image:'ImgShogun/salmonteriyaki.JPG'},
-    {name:'Niku Kamo',description:'A hearty Japanese rice bowl with savoury meat and a gently seasoned sauce.',price:90000,image:'ImgShogun/nikukamo.JPG'},
-    {name:'Gyutandon',description:'Grilled beef tongue served over rice with a savoury Japanese-style seasoning.',price:85000,image:'ImgShogun/gyutandon.JPG'},
-    {name:'Garlic Fried Rice',description:'Fragrant fried rice tossed with garlic for a simple, savoury side.',price:45000,image:'ImgShogun/garlicfriedrice.JPG'},
-    {name:'Unagi-Tamago Don',description:'top 10',price:100000,image:'ImgShogun/unagitamagodon.JPG'}
+    {name:'Truffle Roast Beef',description:'Savoury roast beef over steamed rice with a fragrant truffle accent.',price:145000,image:'ImgShogun/truffleroastbeef.webp'},
+    {name:'Crunchy Negitoro',description:'A satisfying rice bowl combining minced tuna, spring onion and a crisp texture.',price:145000,image:'ImgShogun/unavailable.webp'},
+    {name:'Tuna Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/tunachirashi.webp'},
+    {name:'Salmon Chirashi',description:'A colourful bowl of sushi rice topped with tuna, salmon and assorted accompaniments.',price:140000,image:'ImgShogun/salmonchirashi.webp'},
+    {name:'Beef Teriyaki',description:'Tender beef glazed in a classic sweet-savoury teriyaki sauce over rice.',price:110000,image:'ImgShogun/beefteriyaki.webp'},
+    {name:'Salmon Teriyaki',description:'Salmon finished with a glossy teriyaki glaze and served over steamed rice.',price:135000,image:'ImgShogun/salmonteriyaki.webp'},
+    {name:'Niku Kamo',description:'A hearty Japanese rice bowl with savoury meat and a gently seasoned sauce.',price:90000,image:'ImgShogun/nikukamo.webp'},
+    {name:'Gyutandon',description:'Grilled beef tongue served over rice with a savoury Japanese-style seasoning.',price:85000,image:'ImgShogun/gyutandon.webp'},
+    {name:'Garlic Fried Rice',description:'Fragrant fried rice tossed with garlic for a simple, savoury side.',price:45000,image:'ImgShogun/garlicfriedrice.webp'},
+    {name:'Unagi-Tamago Don',description:'top 10',price:100000,image:'ImgShogun/unagitamagodon.webp'}
   ],
   toriniku: [
-    {name:'Chicken Karaage',description:'Japanese-style fried chicken with a crisp coating and juicy centre.',price:65000,image:'ImgShogun/chickenkaraage.JPG'},
-    {name:'Chicken Nanban',description:'Crispy chicken coated in a tangy-sweet sauce and finished with creamy dressing.',price:75000,image:'ImgShogun/nanban.JPG'},
-    {name:'Honey Soy Chicken',description:'Tender chicken coated in a balanced honey and soy glaze.',price:85000,image:'ImgShogun/honeysoy.JPG'},
-    {name:'Honetsuki Dori',description:'Roasted chicken leg seasoned Japanese-style for a savoury, satisfying finish.',price:75000,image:'ImgShogun/honetsukidori.png'}
+    {name:'Chicken Karaage',description:'Japanese-style fried chicken with a crisp coating and juicy centre.',price:65000,image:'ImgShogun/chickenkaraage.webp'},
+    {name:'Chicken Nanban',description:'Crispy chicken coated in a tangy-sweet sauce and finished with creamy dressing.',price:75000,image:'ImgShogun/nanban.webp'},
+    {name:'Honey Soy Chicken',description:'Tender chicken coated in a balanced honey and soy glaze.',price:85000,image:'ImgShogun/honeysoy.webp'},
+    {name:'Honetsuki Dori',description:'Roasted chicken leg seasoned Japanese-style for a savoury, satisfying finish.',price:75000,image:'ImgShogun/honetsukidori.webp'}
   ],
   noodles: [
-    {name:'Chicken Ramen',description:'Japanese noodles in a comforting chicken broth with classic ramen toppings.',price:95000,image:'ImgShogun/chickenramen.JPG'},
-    {name:'Creamy Truffle Udon',description:'Thick, chewy udon noodles coated in a creamy sauce with aromatic truffle.',price:110000,image:'ImgShogun/truffleudon.JPG'},
-    {name:'Smoked Duck Ramen',description:'Ramen noodles served with smoky duck and a deeply savoury broth.',price:110000,image:'ImgShogun/smokedduckramen.JPG'},
-    {name:'Tsurami Beef Ramen',description:'A warming bowl of ramen with tender beef and a rich savoury broth.',price:125000,image:'ImgShogun/beeframen.png'},
-    {name:'Yaki Soba',description:'Japanese stir-fried noodles tossed with vegetables and a savoury sauce.',price:90000,image:'ImgShogun/yakisoba.JPG'}
+    {name:'Chicken Ramen',description:'Japanese noodles in a comforting chicken broth with classic ramen toppings.',price:95000,image:'ImgShogun/chickenramen.webp'},
+    {name:'Creamy Truffle Udon',description:'Thick, chewy udon noodles coated in a creamy sauce with aromatic truffle.',price:110000,image:'ImgShogun/truffleudon.webp'},
+    {name:'Smoked Duck Ramen',description:'Ramen noodles served with smoky duck and a deeply savoury broth.',price:110000,image:'ImgShogun/smokedduckramen.webp'},
+    {name:'Tsurami Beef Ramen',description:'A warming bowl of ramen with tender beef and a rich savoury broth.',price:125000,image:'ImgShogun/beeframen.webp'},
+    {name:'Yaki Soba',description:'Japanese stir-fried noodles tossed with vegetables and a savoury sauce.',price:90000,image:'ImgShogun/yakisoba.webp'}
   ],
   ishiyaki: [
-    {name:'Shogun Karubi',description:'Grilled beef short rib served sizzling for a rich, smoky flavour.',price:295000,image:'ImgShogun/shogunkarubi.JPG'},
-    {name:'Curry Butter Entrecote & Frites',description:'Grilled entrecôte finished with curry butter and served with golden fries.',price:325000,image:'ImgShogun/currysteak.png'},
-    {name:'Black Angus Misujii',description:'A prized Black Angus cut, prepared simply to let its rich beef flavour shine.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/misuji.png'},
-    {name:'Black Angus Zabuton',description:'A tender, well-marbled Black Angus cut grilled to bring out its natural richness.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/zabuton.png'},
-    {name:'Thick Negi Gyutan',description:'Thick-cut beef tongue grilled and complemented by fragrant spring onion.',price:150000,image:'ImgShogun/negigyutan.png'}
+    {name:'Shogun Karubi',description:'Grilled beef short rib served sizzling for a rich, smoky flavour.',price:295000,image:'ImgShogun/shogunkarubi.webp'},
+    {name:'Curry Butter Entrecote & Frites',description:'Grilled entrecôte finished with curry butter and served with golden fries.',price:325000,image:'ImgShogun/currysteak.webp'},
+    {name:'Black Angus Misujii',description:'A prized Black Angus cut, prepared simply to let its rich beef flavour shine.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/misuji.webp'},
+    {name:'Black Angus Zabuton',description:'A tender, well-marbled Black Angus cut grilled to bring out its natural richness.',priceDisplay:'Rp 175.000 / 100 g',image:'ImgShogun/zabuton.webp'},
+    {name:'Thick Negi Gyutan',description:'Thick-cut beef tongue grilled and complemented by fragrant spring onion.',price:150000,image:'ImgShogun/negigyutan.webp'}
   ],
   rolls: [
-    {name:'Salmon Mentai',description:'Salmon sushi roll finished with a creamy, lightly torched mentai topping.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/unavailable.png'},
-    {name:'Aburi Salmon Unagi',description:'A flavourful roll combining lightly seared salmon and glazed eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/aburisalmonunagi.png'},
-    {name:'Shogun Thick Belly',description:'A signature-style roll featuring rich salmon belly and seasoned sushi rice.',priceDisplay:'Rp 125.000 / 4 pcs  ·  Rp 245.000 / 8 pcs',image:'ImgShogun/shogunthickbelly.JPG'},
-    {name:'Dragon Rolls',description:'A generously topped sushi roll with a satisfying mix of textures and flavours.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/dragonroll.JPG'},
-    {name:'Volcano Rolls',description:'A bold sushi roll finished with a creamy, savoury topping.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/volcanoroll.JPG'},
-    {name:'Salmon Truffle',description:'Salmon sushi roll finished with an aromatic truffle accent.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/unavailable.png'},
-    {name:'Crunchy Unagi',description:'A crisp-textured sushi roll paired with sweet-savoury grilled eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/crunchyunagi.JPG'},
-    {name:'Tuna Truffle',description:'Tuna sushi roll complemented by a fragrant truffle finish.',priceDisplay:'Rp 80.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/tunatruffle.JPG'}
+    {name:'Salmon Mentai',description:'Salmon sushi roll finished with a creamy, lightly torched mentai topping.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/unavailable.webp'},
+    {name:'Aburi Salmon Unagi',description:'A flavourful roll combining lightly seared salmon and glazed eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/aburisalmonunagi.webp'},
+    {name:'Shogun Thick Belly',description:'A signature-style roll featuring rich salmon belly and seasoned sushi rice.',priceDisplay:'Rp 125.000 / 4 pcs  ·  Rp 245.000 / 8 pcs',image:'ImgShogun/shogunthickbelly.webp'},
+    {name:'Dragon Rolls',description:'A generously topped sushi roll with a satisfying mix of textures and flavours.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/dragonroll.webp'},
+    {name:'Volcano Rolls',description:'A bold sushi roll finished with a creamy, savoury topping.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 165.000 / 8 pcs',image:'ImgShogun/volcanoroll.webp'},
+    {name:'Salmon Truffle',description:'Salmon sushi roll finished with an aromatic truffle accent.',priceDisplay:'Rp 85.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/unavailable.webp'},
+    {name:'Crunchy Unagi',description:'A crisp-textured sushi roll paired with sweet-savoury grilled eel.',priceDisplay:'Rp 90.000 / 4 pcs  ·  Rp 175.000 / 8 pcs',image:'ImgShogun/crunchyunagi.webp'},
+    {name:'Tuna Truffle',description:'Tuna sushi roll complemented by a fragrant truffle finish.',priceDisplay:'Rp 80.000 / 4 pcs  ·  Rp 150.000 / 8 pcs',image:'ImgShogun/tunatruffle.webp'}
   ],
   sukiyaki: [
-    {name:'AUS Wagyu',description:'Australian Wagyu prepared sukiyaki-style with a classic sweet-savoury broth.',price:275000,image:'ImgShogun/unavailable.png'}
+    {name:'AUS Wagyu',description:'Australian Wagyu prepared sukiyaki-style with a classic sweet-savoury broth.',price:275000,image:'ImgShogun/unavailable.webp'}
   ],
   drinks: [
     {name:'Cold Ocha (Free Refill)',priceDisplay:'Rp 20.000'},
