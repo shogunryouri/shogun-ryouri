@@ -1004,6 +1004,235 @@ header {
     .navlinks button, .mobile-menu, .back, .search-clear, .search-box { transition: none; }
     .cta:active, .category:active, .navlinks button:active, .mobile-menu:active, .back:active { transform: none; }
 }
+
+/* =========================================
+   19. HERO SLIDER, PROMO SLIDE, CATEGORY BAR
+========================================= */
+
+/* Category bar (inside the sticky header) */
+.catbar { border-top: 1px solid var(--line); }
+
+.catbar-inner {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.catbar-inner::-webkit-scrollbar { display: none; }
+
+.catpill {
+    flex: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .2s ease, background .25s ease, border-color .25s ease, transform .15s ease;
+}
+
+.catpill:hover { color: var(--gold2); }
+.catpill:active { transform: scale(.95); }
+
+.catpill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #171510;
+}
+
+#categories { scroll-margin-top: 110px; }
+
+/* Slider */
+.slider { position: relative; }
+
+.slides {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.slides::-webkit-scrollbar { display: none; }
+
+.slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: flex;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.slide > .hero-card { flex: 1; min-width: 0; }
+
+.slider-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.slider-arrow {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+}
+
+.slider-arrow:hover { border-color: var(--gold); background: var(--panel2); }
+.slider-arrow:active { transform: scale(.9); }
+
+.slider-arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--gold2);
+    border-right: 2px solid var(--gold2);
+}
+
+.slider-arrow.prev::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.slider-arrow.next::before { transform: translate(-65%, -50%) rotate(45deg); }
+
+.slider-dots { display: flex; align-items: center; gap: 9px; }
+
+.slider-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #5a4f3b;
+    transition: width .3s ease, background .3s ease;
+}
+
+.slider-dot::before { content: ""; position: absolute; inset: -12px -5px; } /* bigger tap area */
+.slider-dot.active { width: 24px; background: var(--gold); }
+
+/* Promo slide */
+.promo-copy { padding: clamp(28px, 4vw, 52px) clamp(28px, 5vw, 64px); }
+
+.promo-title {
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: .02em;
+    margin: 16px 0 10px;
+}
+
+.hero .promo-sub { margin: 0 0 20px; }
+
+.promo-cuts {
+    width: 100%;
+    max-width: 440px;
+    border-top: 1px solid var(--line);
+    margin-bottom: 14px;
+}
+
+.promo-cut { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.promo-cut-name { font-size: 17px; letter-spacing: .04em; }
+
+.promo-cut-spec {
+    margin-top: 4px;
+    color: var(--muted);
+    font: 11px/1.6 Arial, sans-serif;
+}
+
+.promo-cut-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 14px;
+    margin-top: 8px;
+    color: var(--muted);
+    font: 12px Arial, sans-serif;
+}
+
+.promo-price { color: var(--gold2); font-size: 13px; letter-spacing: .05em; }
+
+.hero .promo-note { max-width: none; margin: 0; font-size: 10px; line-height: 1.5; }
+
+.promo-art {
+    position: relative;
+    min-height: 420px;
+    overflow: hidden;
+    background: #0b0b0a;
+}
+
+.promo-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (hover: hover) {
+    .promo-art img:hover { transform: scale(1.03); }
+}
+
+.promo-art::after {
+    content: "Tap to enlarge";
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    background: #11110fcc;
+    color: var(--gold2);
+    font: 9px Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+@media (min-width: 761px) {
+    .promo-card { grid-template-columns: 1.15fr .85fr; }
+}
+
+@media (max-width: 760px) {
+    .promo-copy { padding: 34px 24px 28px; }
+    .promo-art { min-height: 0; aspect-ratio: 4 / 5; }
+}
+
+/* Stronger "open a section" animation (starts invisible only during its delay) */
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.dish {
+    animation: cardIn .5s cubic-bezier(.2, .7, .2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.search-results .dish { animation: none; }
+
+/* Lightbox image is animated from JS (grows out of the thumbnail) */
+.lightbox-img,
+.lightbox.open .lightbox-img { transform: none; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .dish { animation: none !important; }
+    .slider-dot, .slider-arrow, .catpill, .promo-art img { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1013,13 +1242,31 @@ header {
   <div>SHOGUN RYOURI<small>JAPANESE CUISINE</small></div></div>
   <nav class="navlinks"><button onclick="showHome()">Home</button><button onclick="goMenu()">The Menu</button><button onclick="focusSearch()">Search</button></nav>
   <button class="mobile-menu" onclick="showHome()">⌂ &nbsp; HOME</button>
-</div></header>
+</div>
+<nav class="catbar" aria-label="Menu categories"><div class="shell catbar-inner" id="catBar"></div></nav></header>
 <main class="shell">
 <div class="search-wrap"><div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="searchInput" type="search" placeholder="Search the menu…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the menu"><button id="searchClear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button></div></div>
 <section id="homeView">
- <div class="hero"><div class="hero-card">
+ <div class="hero"><div class="slider" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Featured at Shogun Ryouri"><div class="slides" id="heroSlides"><div class="slide"><div class="hero-card">
   <div class="hero-copy"><span class="eyebrow">The art of Japanese dining</span><h1>Tradition.<br>Craft.<br>Flavour.</h1><p>Discover our unique menu — thoughtfully prepared Japanese dishes, signature creations and delicate desserts.</p><button class="cta" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Discover the menu &nbsp; →</button></div>
   <div class="hero-art"><img src="ImgShogun/home.webp" alt="A selection of Shogun Ryouri dishes" class="hero-image" fetchpriority="high" decoding="async"></div>
+ </div>
+ </div>
+ <div class="slide"><div class="hero-card promo-card">
+  <div class="hero-copy promo-copy">
+   <span class="eyebrow">Special Christmas Promotion</span>
+   <h2 class="promo-title">Steak Selection</h2>
+   <p class="promo-sub">Discover our premium cuts.</p>
+   <div class="promo-cuts">
+    <div class="promo-cut"><div class="promo-cut-name">Black Angus Bone-In Ribeye</div><div class="promo-cut-spec">Australian 150 Days Grain Fed · MB 2+ · Ebony by Kilcoy</div><div class="promo-cut-meta"><span class="promo-price">Rp 125.000 / 100 g</span><span>Minimum order 1 kg</span></div></div>
+    <div class="promo-cut"><div class="promo-cut-name">Black Angus Ribeye</div><div class="promo-cut-spec">Australian 150 Days Grain Fed · MB 4+ · Ebony by Kilcoy</div><div class="promo-cut-meta"><span class="promo-price">Rp 175.000 / 100 g</span><span>Minimum order 400 g</span></div></div>
+   </div>
+   <p class="promo-note">*Prices exclude tax and service.</p>
+  </div>
+  <div class="promo-art"><img src="ImgShogun/promosteak.webp" alt="Steak Selection: Black Angus Bone-In Ribeye and Black Angus Ribeye" data-zoom data-caption="Steak Selection · Christmas Promotion" tabindex="0" role="button" decoding="async"></div>
+ </div></div>
+ </div>
+ <div class="slider-nav"><button class="slider-arrow prev" id="sliderPrev" type="button" aria-label="Previous slide"></button><div class="slider-dots" id="sliderDots"></div><button class="slider-arrow next" id="sliderNext" type="button" aria-label="Next slide"></button></div>
  </div></div>
  <div id="categories"><div class="section-head"><div><div class="section-kicker">Explore our vast selection</div><h2>The Menu</h2><p>Choose a collection to discover its dishes.</p></div></div><div class="category-grid" id="categoryGrid"></div></div>
 </section>
@@ -1191,13 +1438,15 @@ function buildDish(item,catId,i,catName){
 }
 
 /* ---------- Views (home / category / search results) ---------- */
-let view='home',searching=false;
+let view='home',searching=false,currentCat=null;
 const searchInput=$('searchInput'),searchClear=$('searchClear'),searchResults=$('searchResults');
 function applyView(animate){
  const h=$('homeView'),m=$('menuView');
  h.classList.toggle('hidden',searching||view!=='home');
  m.classList.toggle('hidden',searching||view!=='menu');
  searchResults.classList.toggle('hidden',!searching);
+ setActiveCat(!searching&&view==='menu'?currentCat:null);
+ if(window.heroSync)window.heroSync();
  if(animate)replay(searching?searchResults:(view==='home'?h:m));
 }
 function resetSearch(){searchInput.value='';searchClear.classList.add('hidden');searching=false;searchResults.replaceChildren()}
@@ -1209,7 +1458,7 @@ function goMenu(){
 function focusSearch(){jumpTop();searchInput.focus({preventScroll:true})}
 function showCategory(id){
  const c=categories.find(x=>x.id===id);if(!c)return;
- resetSearch();view='menu';
+ resetSearch();view='menu';currentCat=id;
  $('menuName').textContent=c.name;$('menuJapanese').textContent=c.japanese;$('menuDescription').textContent=c.description;
  const grid=$('dishGrid'),items=menuItems[id]||[],frag=document.createDocumentFragment();
  if(!items.length){
@@ -1248,19 +1497,101 @@ let searchTimer;
 searchInput.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,120)});
 searchInput.addEventListener('keydown',e=>{if(e.key==='Enter')searchInput.blur();else if(e.key==='Escape'){searchInput.value='';runSearch()}});
 searchClear.addEventListener('click',()=>{searchInput.value='';runSearch();searchInput.focus()});
-renderCategories();
+const SHORT={nigiri:'Nigiri',ishiyaki:'Ishi-Yaki',rolls:'Sushi Roll',clements:'Ice Cream',mochi:'Mochi'};
+function renderCatBar(){
+ const frag=document.createDocumentFragment();
+ categories.forEach(c=>{const b=el('button','catpill',SHORT[c.id]||c.name);b.type='button';b.dataset.id=c.id;b.addEventListener('click',()=>showCategory(c.id));frag.appendChild(b)});
+ $('catBar').appendChild(frag);
+}
+function setActiveCat(id){
+ const bar=$('catBar');
+ bar.querySelectorAll('.catpill').forEach(b=>{
+  const on=b.dataset.id===id;b.classList.toggle('active',on);
+  if(on){b.setAttribute('aria-current','true');bar.scrollTo({left:Math.max(0,b.offsetLeft-24),behavior:'smooth'})}else b.removeAttribute('aria-current');
+ });
+}
+renderCategories();renderCatBar();
 
-/* ---------- Image lightbox (click to zoom) ---------- */
+/* ---------- Image lightbox (photo grows out of its thumbnail) ---------- */
 (function(){
- const box=document.getElementById('lightbox'),big=document.getElementById('lightboxImg'),cap=document.getElementById('lightboxCaption'),priceEl=document.getElementById('lightboxPrice'),closeBtn=document.getElementById('lightboxClose');
- let lastFocus=null;
- function openBox(src,alt,price){lastFocus=document.activeElement;big.src=src;big.alt=alt||'';cap.textContent=alt||'';priceEl.textContent=price||'';box.classList.add('open');document.body.classList.add('lightbox-open');closeBtn.focus()}
- function closeBox(){if(!box.classList.contains('open'))return;box.classList.remove('open');document.body.classList.remove('lightbox-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
- document.addEventListener('click',e=>{const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img)openBox(img.currentSrc||img.src,img.alt,photo.dataset.price)});
- document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img){e.preventDefault();openBox(img.currentSrc||img.src,img.alt,photo.dataset.price)}});
- box.addEventListener('click',e=>{if(e.target!==big)closeBox();else closeBox()});
+ const box=$('lightbox'),big=$('lightboxImg'),cap=$('lightboxCaption'),priceEl=$('lightboxPrice'),closeBtn=$('lightboxClose');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let lastFocus=null,thumb=null,anim=null,isOpen=false;
+ // transform that maps the big image onto the thumbnail's position and size
+ function flip(from,to){
+  const s=from.width/to.width,dx=(from.left+from.width/2)-(to.left+to.width/2),dy=(from.top+from.height/2)-(to.top+to.height/2);
+  return 'translate('+dx+'px,'+dy+'px) scale('+s+')';
+ }
+ function openBox(src,alt,price,t){
+  if(anim){anim.cancel();anim=null}
+  lastFocus=document.activeElement;thumb=t||null;isOpen=true;
+  big.style.opacity='0';big.src=src;big.alt=alt||'';cap.textContent=alt||'';priceEl.textContent=price||'';
+  box.classList.add('open');document.body.classList.add('lightbox-open');closeBtn.focus({preventScroll:true});
+  const run=()=>{
+   if(!isOpen)return;
+   big.style.opacity='';
+   if(reduce.matches||!big.animate)return;
+   if(thumb&&thumb.isConnected){
+    const from=thumb.getBoundingClientRect(),to=big.getBoundingClientRect();
+    if(from.width&&to.width)anim=big.animate([{transform:flip(from,to),opacity:.4},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+   }
+   [cap,priceEl].forEach(e=>e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,delay:150,easing:'ease-out',fill:'backwards'}));
+  };
+  (big.decode?big.decode():Promise.reject()).then(run,run);
+ }
+ function closeBox(){
+  if(!isOpen)return;isOpen=false;
+  let from=null,to=null;
+  if(!reduce.matches&&big.animate&&thumb&&thumb.isConnected){
+   from=thumb.getBoundingClientRect();to=big.getBoundingClientRect();
+   if(!from.width||!to.width||from.bottom<0||from.top>window.innerHeight)from=null;
+  }
+  if(anim){anim.cancel();anim=null}
+  document.body.classList.remove('lightbox-open');
+  box.classList.remove('open');
+  if(from)anim=big.animate([{transform:'none',opacity:1},{transform:flip(from,to),opacity:0}],{duration:250,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+ }
+ function zoomTarget(e){
+  const photo=e.target.closest('.dish-photo,[data-zoom]');if(!photo)return null;
+  const img=photo.tagName==='IMG'?photo:photo.querySelector('img');
+  return img?{img,photo}:null;
+ }
+ document.addEventListener('click',e=>{const t=zoomTarget(e);if(t)openBox(t.img.currentSrc||t.img.src,t.photo.dataset.caption||t.img.alt,t.photo.dataset.price,t.img)});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeBox();
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const t=zoomTarget(e);if(t){e.preventDefault();openBox(t.img.currentSrc||t.img.src,t.photo.dataset.caption||t.img.alt,t.photo.dataset.price,t.img)}
+ });
+ box.addEventListener('click',closeBox);
  closeBtn.addEventListener('click',closeBox);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+})();
+
+/* ---------- Home slider (auto-slides, arrows, dots, swipe) ---------- */
+(function(){
+ const slider=$('heroSlider'),track=$('heroSlides'),slides=Array.from(track.children),dotsBox=$('sliderDots');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let idx=0,timer=null,hover=false,focused=false,raf=0;
+ const dots=slides.map((_,i)=>{const b=el('button','slider-dot');b.type='button';b.setAttribute('aria-label','Show slide '+(i+1));b.addEventListener('click',()=>go(i,true));dotsBox.appendChild(b);return b});
+ function update(){dots.forEach((d,i)=>{d.classList.toggle('active',i===idx);if(i===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
+ function sync(){const w=track.clientWidth;if(!w)return;const i=Math.min(Math.max(Math.round(track.scrollLeft/w),0),slides.length-1);if(i!==idx){idx=i;update()}}
+ function go(i,user){idx=(i+slides.length)%slides.length;update();track.scrollTo({left:idx*track.clientWidth,behavior:reduce.matches?'auto':'smooth'});if(user)restart()}
+ function tick(){
+  if(hover||focused||reduce.matches||document.hidden||!slider.offsetParent||box_open())return;
+  sync();go(idx+1,false);
+ }
+ function box_open(){return $('lightbox').classList.contains('open')}
+ function restart(){clearInterval(timer);if(!reduce.matches)timer=setInterval(tick,6500)}
+ $('sliderPrev').addEventListener('click',()=>go(idx-1,true));
+ $('sliderNext').addEventListener('click',()=>go(idx+1,true));
+ track.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
+ track.addEventListener('pointerdown',restart);
+ slider.addEventListener('mouseenter',()=>{hover=true});
+ slider.addEventListener('mouseleave',()=>{hover=false});
+ slider.addEventListener('focusin',()=>{focused=true});
+ slider.addEventListener('focusout',()=>{focused=false});
+ window.addEventListener('resize',()=>{track.scrollTo({left:idx*track.clientWidth,behavior:'auto'})});
+ window.heroSync=sync;update();restart();
 })();
 </script>
 </body></html>
