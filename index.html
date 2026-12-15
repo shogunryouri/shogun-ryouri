@@ -1571,24 +1571,25 @@ renderCategories();renderCatBar();
 (function(){
  const slider=$('heroSlider'),track=$('heroSlides'),slides=Array.from(track.children),dotsBox=$('sliderDots');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const canHover=window.matchMedia('(hover: hover)');
  let idx=0,timer=null,hover=false,focused=false,raf=0;
  const dots=slides.map((_,i)=>{const b=el('button','slider-dot');b.type='button';b.setAttribute('aria-label','Show slide '+(i+1));b.addEventListener('click',()=>go(i,true));dotsBox.appendChild(b);return b});
  function update(){dots.forEach((d,i)=>{d.classList.toggle('active',i===idx);if(i===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
  function sync(){const w=track.clientWidth;if(!w)return;const i=Math.min(Math.max(Math.round(track.scrollLeft/w),0),slides.length-1);if(i!==idx){idx=i;update()}}
  function go(i,user){idx=(i+slides.length)%slides.length;update();track.scrollTo({left:idx*track.clientWidth,behavior:reduce.matches?'auto':'smooth'});if(user)restart()}
  function tick(){
-  if(hover||focused||reduce.matches||document.hidden||!slider.offsetParent||box_open())return;
+  if(hover||focused||document.hidden||!slider.offsetParent||box_open())return;
   sync();go(idx+1,false);
  }
  function box_open(){return $('lightbox').classList.contains('open')}
- function restart(){clearInterval(timer);if(!reduce.matches)timer=setInterval(tick,6500)}
+ function restart(){clearInterval(timer);timer=setInterval(tick,6000)}
  $('sliderPrev').addEventListener('click',()=>go(idx-1,true));
  $('sliderNext').addEventListener('click',()=>go(idx+1,true));
  track.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
  track.addEventListener('pointerdown',restart);
- slider.addEventListener('mouseenter',()=>{hover=true});
+ slider.addEventListener('mouseenter',()=>{if(canHover.matches)hover=true});
  slider.addEventListener('mouseleave',()=>{hover=false});
- slider.addEventListener('focusin',()=>{focused=true});
+ slider.addEventListener('focusin',e=>{try{focused=e.target.matches(':focus-visible')}catch(err){focused=false}});
  slider.addEventListener('focusout',()=>{focused=false});
  window.addEventListener('resize',()=>{track.scrollTo({left:idx*track.clientWidth,behavior:'auto'})});
  window.heroSync=sync;update();restart();
