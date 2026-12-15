@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -761,14 +761,14 @@ footer p {
 
 /* SUKIYAKI IMAGE SIZE FIX */
 .dish-photo.sukiyaki-photo {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
     height: auto;
 }
 
 .dish-photo.sukiyaki-photo img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
 }
 
@@ -798,8 +798,8 @@ footer p {
 
 .lightbox-img {
     max-width: 100%;
-    max-height: calc(100vh - 140px);
-    max-height: calc(100dvh - 140px);
+    max-height: calc(100vh - 170px);
+    max-height: calc(100dvh - 170px);
     object-fit: contain;
     border: 1px solid var(--line);
     box-shadow: 0 20px 60px #000a;
@@ -818,6 +818,14 @@ footer p {
     font: 12px Arial, sans-serif;
     letter-spacing: .16em;
     text-transform: uppercase;
+    text-align: center;
+}
+
+.lightbox-price {
+    margin-top: 6px;
+    color: var(--cream);
+    font: 15px Arial, sans-serif;
+    letter-spacing: .06em;
     text-align: center;
 }
 
@@ -852,23 +860,166 @@ body.lightbox-open {
         transition: none;
     }
 }
+
+/* =========================================
+   18. SEARCH, ANIMATION & PERFORMANCE
+========================================= */
+
+/* Search bar */
+.search-wrap { padding: 22px 0 0; }
+.hero { padding-top: 22px; }
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.search-box:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #c8a96b22;
+}
+
+.search-icon {
+    width: 18px;
+    height: 18px;
+    margin-left: 16px;
+    flex: none;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--cream);
+    font: 16px Arial, sans-serif; /* 16px stops iPhones zooming in on focus */
+    padding: 15px 14px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-box input::placeholder { color: var(--muted); }
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+.search-clear {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    color: var(--gold2);
+    font-size: 24px;
+    line-height: 1;
+    transition: transform .15s ease, color .2s ease;
+}
+
+.search-clear:active { transform: scale(.88); }
+
+.search-results { padding: 22px 0 75px; }
+
+.search-count {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font: 12px Arial, sans-serif;
+    letter-spacing: .04em;
+}
+
+.search-gap { margin: 30px 0 0; }
+
+.dish-cat {
+    color: var(--gold);
+    font: 9px Arial, sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.simple-item-name small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font: 11px Arial, sans-serif;
+}
+
+/* Smooth page / card entrance (transform + opacity only = cheap) */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.view-enter { animation: fadeUp .4s cubic-bezier(.2, .7, .2, 1) both; }
+
+.dish {
+    animation: fadeUp .45s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.simple-item { animation: fadeUp .35s cubic-bezier(.2, .7, .2, 1) both; }
+.search-results .dish { animation: none; }
+
+/* Button press feedback */
+.navlinks button,
+.mobile-menu,
+.back {
+    transition: transform .15s ease, color .2s ease;
+}
+
+.cta:active,
+.category:active,
+.navlinks button:active,
+.mobile-menu:active,
+.back:active {
+    transform: scale(.97);
+}
+
+/* Performance */
+header {
+    backdrop-filter: none;
+    background: #11110ff5;
+}
+
+.dish-photo img,
+.dish-photo-placeholder {
+    will-change: auto;
+    transition-duration: .45s;
+}
+
+/* No "stuck" hover effects on touch screens */
+@media (hover: none) {
+    .dish-photo:hover img,
+    .dish-photo:hover .dish-photo-placeholder { transform: none; filter: none; }
+    .category:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view-enter, .dish, .simple-item { animation: none !important; }
+    .navlinks button, .mobile-menu, .back, .search-clear, .search-box { transition: none; }
+    .cta:active, .category:active, .navlinks button:active, .mobile-menu:active, .back:active { transform: none; }
+}
 </style>
-<!-- Lazy Load Script -->
-    <script src="https://cdn.jsdelivr.net/gh/gyanprabhat7/LazyLoad.JS/lazyImage.js"></script>
 </head>
 <body>
 <header><div class="shell nav">
   <div class="brand">
     <img src="ImgShogun/logo.webp" alt="Shogun Ryouri Logo" class="brand-logo">
   <div>SHOGUN RYOURI<small>JAPANESE CUISINE</small></div></div>
-  <nav class="navlinks"><button onclick="showHome()">Home</button><button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">The Menu</button></nav>
+  <nav class="navlinks"><button onclick="showHome()">Home</button><button onclick="goMenu()">The Menu</button><button onclick="focusSearch()">Search</button></nav>
   <button class="mobile-menu" onclick="showHome()">⌂ &nbsp; HOME</button>
 </div></header>
 <main class="shell">
+<div class="search-wrap"><div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="searchInput" type="search" placeholder="Search the menu…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the menu"><button id="searchClear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button></div></div>
 <section id="homeView">
  <div class="hero"><div class="hero-card">
   <div class="hero-copy"><span class="eyebrow">The art of Japanese dining</span><h1>Tradition.<br>Craft.<br>Flavour.</h1><p>Discover our unique menu — thoughtfully prepared Japanese dishes, signature creations and delicate desserts.</p><button class="cta" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Discover the menu &nbsp; →</button></div>
-  <div class="hero-art"><img src="ImgShogun/home.webp" alt="A selection of Shogun Ryouri dishes" class="hero-image"></div>
+  <div class="hero-art"><img src="ImgShogun/home.webp" alt="A selection of Shogun Ryouri dishes" class="hero-image" fetchpriority="high" decoding="async"></div>
  </div></div>
  <div id="categories"><div class="section-head"><div><div class="section-kicker">Explore our vast selection</div><h2>The Menu</h2><p>Choose a collection to discover its dishes.</p></div></div><div class="category-grid" id="categoryGrid"></div></div>
 </section>
@@ -877,6 +1028,7 @@ body.lightbox-open {
  <div class="menu-title"><div><h2 id="menuName"></h2><div class="japanese-title" id="menuJapanese"></div><p id="menuDescription"></p></div></div>
  <div id="dishGrid" class="menu-grid"></div>
 </section>
+<section id="searchResults" class="search-results hidden" aria-live="polite"></section>
 </main>
 <footer><div class="shell"><strong>SHOGUN RYOURI &nbsp; · &nbsp; 将軍料理</strong>
 <p>Thank you for dining with us. またお越しください。</p>
@@ -888,6 +1040,7 @@ body.lightbox-open {
   <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
   <img class="lightbox-img" id="lightboxImg" src="" alt="">
   <div class="lightbox-caption" id="lightboxCaption"></div>
+  <div class="lightbox-price" id="lightboxPrice"></div>
 </div>
 <script>
 const categories=[
@@ -997,7 +1150,14 @@ const menuItems={
     {name:'Mochi Ice Cream',priceDisplay:'Rp 45.000'}
   ]
 };
+const $=id=>document.getElementById(id);
 const money=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const SIMPLE=['drinks','clements','mochi'];
+const priceText=item=>item.priceDisplay||(item.price!=null?money(item.price):'');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function jumpTop(){try{window.scrollTo({top:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}}
+function replay(node){node.classList.remove('view-enter');void node.offsetWidth;node.classList.add('view-enter')}
 function renderCategories(){
  const grid=document.getElementById('categoryGrid');grid.innerHTML='';let lastGroup='';
  categories.forEach(c=>{
@@ -1006,43 +1166,98 @@ function renderCategories(){
   const b=document.createElement('button');b.className='category';b.innerHTML=`<strong>${c.name}</strong><span class="category-japanese">${c.japanese}</span><small>${c.description}</small>`;b.onclick=()=>showCategory(c.id);grid.appendChild(b);
  });
 }
-function showHome(){document.getElementById('homeView').classList.remove('hidden');document.getElementById('menuView').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function buildSimpleRow(item,catName){
+ const row=el('div','simple-item'),name=el('span','simple-item-name',item.name);
+ if(catName)name.appendChild(el('small',null,catName));
+ row.append(name,el('span','simple-item-price',priceText(item)));return row;
+}
+function buildDish(item,catId,i,catName){
+ const card=el('article','dish');card.style.setProperty('--i',Math.min(i,10));
+ const photo=el('div','dish-photo'+(catId==='sukiyaki'?' sukiyaki-photo':''));
+ if(item.image){
+  const img=document.createElement('img');img.src=item.image;img.alt=item.name;img.loading='lazy';img.decoding='async';photo.appendChild(img);
+  photo.dataset.price=priceText(item);photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','Enlarge photo of '+item.name);
+ } else {
+  const ph=el('div','dish-photo-placeholder');
+  ph.append(el('span','placeholder-mark','＋'),el('span',null,'ADD DISH PHOTO'),el('small',null,item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg'));
+  photo.appendChild(ph);
+ }
+ const info=el('div','dish-info');
+ if(catName)info.appendChild(el('div','dish-cat',catName));
+ info.append(el('h3',null,item.name),el('p',null,item.description||''));
+ const pt=priceText(item);
+ if(pt){const b=el('div','dish-bottom');b.appendChild(el('span','price',pt));info.appendChild(b)}
+ card.append(photo,info);return card;
+}
+
+/* ---------- Views (home / category / search results) ---------- */
+let view='home',searching=false;
+const searchInput=$('searchInput'),searchClear=$('searchClear'),searchResults=$('searchResults');
+function applyView(animate){
+ const h=$('homeView'),m=$('menuView');
+ h.classList.toggle('hidden',searching||view!=='home');
+ m.classList.toggle('hidden',searching||view!=='menu');
+ searchResults.classList.toggle('hidden',!searching);
+ if(animate)replay(searching?searchResults:(view==='home'?h:m));
+}
+function resetSearch(){searchInput.value='';searchClear.classList.add('hidden');searching=false;searchResults.replaceChildren()}
+function showHome(){resetSearch();view='home';applyView(true);jumpTop()}
+function goMenu(){
+ const go=()=>$('categories').scrollIntoView({behavior:'smooth'});
+ if(view==='home'&&!searching)go();else{showHome();requestAnimationFrame(go)}
+}
+function focusSearch(){jumpTop();searchInput.focus({preventScroll:true})}
 function showCategory(id){
  const c=categories.find(x=>x.id===id);if(!c)return;
- document.getElementById('homeView').classList.add('hidden');document.getElementById('menuView').classList.remove('hidden');
- document.getElementById('menuName').textContent=c.name;document.getElementById('menuJapanese').textContent=c.japanese;document.getElementById('menuDescription').textContent=c.description;
- const grid=document.getElementById('dishGrid');grid.innerHTML='';const items=menuItems[id]||[];
- if(!items.length)grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><strong>${c.name}</strong>Menu items, photographs, descriptions and prices will appear here once the restaurant menu is added.</div>`;
- if(['drinks','clements','mochi'].includes(id)){
-  grid.className='simple-list';
-  items.forEach(item=>{
-   const row=document.createElement('div');row.className='simple-item';
-   const name=document.createElement('span');name.className='simple-item-name';name.textContent=item.name;
-   const price=document.createElement('span');price.className='simple-item-price';price.textContent=item.priceDisplay||(item.price!=null?money(item.price):'');
-   row.append(name,price);grid.appendChild(row);
-  });
-  window.scrollTo({top:0,behavior:'smooth'});return;
+ resetSearch();view='menu';
+ $('menuName').textContent=c.name;$('menuJapanese').textContent=c.japanese;$('menuDescription').textContent=c.description;
+ const grid=$('dishGrid'),items=menuItems[id]||[],frag=document.createDocumentFragment();
+ if(!items.length){
+  grid.className='menu-grid';const e=el('div','empty');e.style.gridColumn='1/-1';
+  e.append(el('strong',null,c.name),'Menu items, photographs, descriptions and prices will appear here once the restaurant menu is added.');frag.appendChild(e);
+ } else if(SIMPLE.includes(id)){
+  grid.className='simple-list';items.forEach(it=>frag.appendChild(buildSimpleRow(it)));
+ } else {
+  grid.className='menu-grid';items.forEach((it,i)=>frag.appendChild(buildDish(it,id,i)));
  }
- grid.className='menu-grid';
- items.forEach(item=>{
-  const card=document.createElement('article');card.className='dish';const photo=document.createElement('div');photo.className = id === 'sukiyaki'
-    ? 'dish-photo sukiyaki-photo'
-    : 'dish-photo';photo.textContent='';
-  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.name;img.loading='lazy';photo.textContent='';photo.appendChild(img);photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','Enlarge photo of '+item.name)}
-  else {const placeholder=document.createElement('div');placeholder.className='dish-photo-placeholder';const mark=document.createElement('span');mark.className='placeholder-mark';mark.textContent='＋';const label=document.createElement('span');label.textContent='ADD DISH PHOTO';const filename=document.createElement('small');filename.textContent=item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';placeholder.append(mark,label,filename);photo.appendChild(placeholder)}
-  const info=document.createElement('div');info.className='dish-info';const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('p');p.textContent=item.description||'';const bottom=document.createElement('div');bottom.className='dish-bottom';const price=document.createElement('span');price.className='price';price.textContent=item.priceDisplay||(item.price!=null?money(item.price):'');if(price.textContent)bottom.appendChild(price);if(bottom.childNodes.length)info.append(h,p,bottom);else info.append(h,p);card.append(photo,info);grid.appendChild(card)
- });
- window.scrollTo({top:0,behavior:'smooth'});
+ grid.replaceChildren(frag);applyView(true);jumpTop();
 }
+
+/* ---------- Search ---------- */
+function runSearch(){
+ const raw=searchInput.value.trim();
+ searchClear.classList.toggle('hidden',!searchInput.value);
+ if(!raw){if(searching){searching=false;searchResults.replaceChildren();applyView(true)}return}
+ const terms=norm(raw).split(/\s+/),photos=[],simple=[];
+ categories.forEach(c=>(menuItems[c.id]||[]).forEach(item=>{
+  const hay=norm(item.name+' '+(item.description||'')+' '+c.name);
+  if(terms.every(t=>hay.includes(t)))(SIMPLE.includes(c.id)?simple:photos).push({item,c});
+ }));
+ const frag=document.createDocumentFragment(),total=photos.length+simple.length;
+ if(!total){
+  const e=el('div','empty');e.append(el('strong',null,'No dishes found'),'Try a different word, such as “salmon”, “ramen” or “truffle”.');frag.appendChild(e);
+ } else {
+  frag.appendChild(el('p','search-count',total+(total===1?' result':' results')+' for “'+raw+'”'));
+  if(photos.length){const g=el('div','menu-grid');photos.forEach((r,i)=>g.appendChild(buildDish(r.item,r.c.id,i,r.c.name)));frag.appendChild(g)}
+  if(simple.length){frag.appendChild(el('div','group-label search-gap','Drinks & desserts'));const l=el('div','simple-list');simple.forEach(r=>l.appendChild(buildSimpleRow(r.item,r.c.name)));frag.appendChild(l)}
+ }
+ searchResults.replaceChildren(frag);
+ if(!searching){searching=true;applyView(true);jumpTop()}
+}
+let searchTimer;
+searchInput.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,120)});
+searchInput.addEventListener('keydown',e=>{if(e.key==='Enter')searchInput.blur();else if(e.key==='Escape'){searchInput.value='';runSearch()}});
+searchClear.addEventListener('click',()=>{searchInput.value='';runSearch();searchInput.focus()});
 renderCategories();
+
 /* ---------- Image lightbox (click to zoom) ---------- */
 (function(){
- const box=document.getElementById('lightbox'),big=document.getElementById('lightboxImg'),cap=document.getElementById('lightboxCaption'),closeBtn=document.getElementById('lightboxClose');
+ const box=document.getElementById('lightbox'),big=document.getElementById('lightboxImg'),cap=document.getElementById('lightboxCaption'),priceEl=document.getElementById('lightboxPrice'),closeBtn=document.getElementById('lightboxClose');
  let lastFocus=null;
- function openBox(src,alt){lastFocus=document.activeElement;big.src=src;big.alt=alt||'';cap.textContent=alt||'';box.classList.add('open');document.body.classList.add('lightbox-open');closeBtn.focus()}
+ function openBox(src,alt,price){lastFocus=document.activeElement;big.src=src;big.alt=alt||'';cap.textContent=alt||'';priceEl.textContent=price||'';box.classList.add('open');document.body.classList.add('lightbox-open');closeBtn.focus()}
  function closeBox(){if(!box.classList.contains('open'))return;box.classList.remove('open');document.body.classList.remove('lightbox-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
- document.getElementById('dishGrid').addEventListener('click',e=>{const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img)openBox(img.currentSrc||img.src,img.alt)});
- document.getElementById('dishGrid').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img){e.preventDefault();openBox(img.currentSrc||img.src,img.alt)}});
+ document.addEventListener('click',e=>{const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img)openBox(img.currentSrc||img.src,img.alt,photo.dataset.price)});
+ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const photo=e.target.closest('.dish-photo');if(!photo)return;const img=photo.querySelector('img');if(img){e.preventDefault();openBox(img.currentSrc||img.src,img.alt,photo.dataset.price)}});
  box.addEventListener('click',e=>{if(e.target!==big)closeBox();else closeBox()});
  closeBtn.addEventListener('click',closeBox);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
